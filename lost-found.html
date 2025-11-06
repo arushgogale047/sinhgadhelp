@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Items - Sinhgad College</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 50%, #c8e6c9 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ===== SLIDING DISCLAIMER BANNER ===== */
+        .disclaimer-banner {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            padding: 15px 0;
+            overflow: hidden;
+            position: relative;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+
+        .disclaimer-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: slideLeft 30s linear infinite;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .disclaimer-content i {
+            margin-right: 10px;
+            color: #ffd93d;
+        }
+
+        @keyframes slideLeft {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+            color: #333;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #555;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        /* ===== COLUMN STYLES ===== */
+        .column {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            min-height: 500px;
+        }
+
+        .column-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e0e0e0;
+        }
+
+        .column-header.lost {
+            border-bottom-color: #ff6b6b;
+        }
+
+        .column-header.received {
+            border-bottom-color: #25D366;
+        }
+
+        .column-header i {
+            font-size: 1.8rem;
+        }
+
+        .column-header.lost i {
+            color: #ff6b6b;
+        }
+
+        .column-header.received i {
+            color: #25D366;
+        }
+
+        .column-header h2 {
+            color: #333;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        /* ===== ITEMS GRID ===== */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .item-image-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: #e0e0e0;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .item-card:hover .item-image {
+            transform: scale(1.1);
+        }
+
+        .item-info {
+            padding: 15px;
+        }
+
+        .item-caption {
+            font-size: 0.95rem;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .item-date {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .item-date i {
+            font-size: 0.75rem;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* ===== BACK BUTTON ===== */
+        .back-section {
+            text-align: center;
+            margin-top: 40px;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        .back-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #555;
+            opacity: 0.9;
+            font-size: 0.9rem;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .column {
+                padding: 20px;
+            }
+
+            .column-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .item-image-container {
+                height: 150px;
+            }
+
+            .disclaimer-content {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .column-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .disclaimer-content {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== SLIDING DISCLAIMER BANNER ===== -->
+    <div class="disclaimer-banner">
+        <div class="disclaimer-content">
+            <i class="fas fa-info-circle"></i>
+            Disclaimer: This platform is meant only for Sinhgad College students. Please report or return lost items responsibly.
+        </div>
+    </div>
+
+    <!-- ===== HEADER SECTION ===== -->
+    <header class="header">
+        <h1><i class="fas fa-search"></i> Lost & Found Items</h1>
+        <p>Sinhgad College of Engineering, Pune</p>
+    </header>
+
+    <!-- ===== MAIN CONTAINER WITH TWO COLUMNS ===== -->
+    <div class="main-container">
+        <!-- ===== LEFT COLUMN: LOST ITEMS ===== -->
+        <div class="column">
+            <div class="column-header lost">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>Lost Items</h2>
+            </div>
+            <div class="items-grid" id="lostItemsGrid">
+                <!-- Items will be dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- ===== RIGHT COLUMN: RECEIVED BY OWNERS ===== -->
+        <div class="column">
+            <div class="column-header received">
+                <i class="fas fa-check-circle"></i>
+                <h2>Received by Owners</h2>
+            </div>
+            <div class="items-grid" id="receivedItemsGrid">
+                <!-- Items will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BACK BUTTON ===== -->
+    <div class="back-section">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back to Home</span>
+        </a>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>© 2025 Sinhgad College Lost & Found | Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for Students</p>
+    </footer>
+
+    <script>
+        // ===== DEFAULT SAMPLE IMAGES FOR "RECEIVED BY OWNER" SECTION =====
+        // These sample images will be displayed by default when the page loads
+        const defaultReceivedItems = [
+            {
+                id: 'default-1',
+                image: 'https://via.placeholder.com/200x150/25D366/ffffff?text=Wallet+Returned',
+                caption: 'Wallet returned to owner',
+                dateTime: 'Jan 15, 2025, 02:30 PM',
+                isDefault: true
+            },
+            {
+                id: 'default-2',
+                image: '"D:\New folder\WhatsApp Image 2025-11-06 at 23.51.24_319782bf.jpg"',
+                caption: 'ID card received by student',
+                dateTime: 'Jan 14, 2025, 11:45 AM',
+                isDefault: true
+            }
+        ];
+
+        // ===== FUNCTION TO CREATE ITEM CARD ELEMENT =====
+        // Creates a card element with image, caption, and date for each item
+        function createItemCard(item) {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            
+            // Image container with hover zoom effect
+            const imageContainer = document.createElement('div');
+            imageContainer.className = 'item-image-container';
+            
+            const image = document.createElement('img');
+            image.src = item.image;
+            image.alt = item.caption || 'Lost/Found Item';
+            image.className = 'item-image';
+            
+            imageContainer.appendChild(image);
+            
+            // Info section with caption and date
+            const info = document.createElement('div');
+            info.className = 'item-info';
+            
+            // Caption (if available)
+            if (item.caption) {
+                const caption = document.createElement('div');
+                caption.className = 'item-caption';
+                caption.textContent = item.caption;
+                info.appendChild(caption);
+            }
+            
+            // Date and time
+            const date = document.createElement('div');
+            date.className = 'item-date';
+            date.innerHTML = `<i class="fas fa-clock"></i> ${item.dateTime || 'Date not available'}`;
+            
+            info.appendChild(date);
+            
+            card.appendChild(imageContainer);
+            card.appendChild(info);
+            
+            // Add click event to view image in full size
+            card.addEventListener('click', () => {
+                const newWindow = window.open();
+                newWindow.document.write(`
+                    <html>
+                        <head>
+                            <title>Item Image</title>
+                            <style>
+                                body {
+                                    margin: 0;
+                                    padding: 20px;
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    min-height: 100vh;
+                                    background: #f5f5f5;
+                                }
+                                img {
+                                    max-width: 90%;
+                                    max-height: 90vh;
+                                    border-radius: 10px;
+                                    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            <img src="${item.image}" alt="Item Image">
+                        </body>
+                    </html>
+                `);
+            });
+            
+            return card;
+        }
+
+        // ===== FUNCTION TO DISPLAY ITEMS IN GRID =====
+        // Loads items from localStorage and displays them, with default items for "Received by Owner"
+        function displayItems(category, gridElement, includeDefaults = false) {
+            // Get items from localStorage
+            let items = JSON.parse(localStorage.getItem(category) || '[]');
+            
+            // For "Received by Owner" section, include default sample images
+            if (includeDefaults && category === 'receivedItems') {
+                // Filter out default items that might already be in localStorage
+                const existingDefaultIds = items.filter(item => item.isDefault).map(item => item.id);
+                const newDefaults = defaultReceivedItems.filter(defaultItem => 
+                    !existingDefaultIds.includes(defaultItem.id)
+                );
+                // Add default items at the beginning
+                items = [...newDefaults, ...items];
+            }
+            
+            // Clear existing content
+            gridElement.innerHTML = '';
+            
+            // If no items, show empty state (only for Lost Items, not for Received)
+            if (items.length === 0 && !includeDefaults) {
+                const emptyState = document.createElement('div');
+                emptyState.className = 'empty-state';
+                emptyState.innerHTML = `
+                    <i class="fas fa-inbox"></i>
+                    <p>No items found</p>
+                `;
+                gridElement.appendChild(emptyState);
+                return;
+            }
+            
+            // Display items in reverse order (newest first)
+            items.reverse().forEach(item => {
+                const card = createItemCard(item);
+                gridElement.appendChild(card);
+            });
+        }
+
+        // ===== INITIALIZE PAGE ON LOAD =====
+        window.addEventListener('DOMContentLoaded', () => {
+            // Initialize localStorage if not exists
+            if (!localStorage.getItem('lostItems')) {
+                localStorage.setItem('lostItems', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('receivedItems')) {
+                localStorage.setItem('receivedItems', JSON.stringify([]));
+            }
+            
+            // Get grid elements
+            const lostItemsGrid = document.getElementById('lostItemsGrid');
+            const receivedItemsGrid = document.getElementById('receivedItemsGrid');
+            
+            // Display items - include defaults for "Received by Owner" section
+            displayItems('lostItems', lostItemsGrid, false);
+            displayItems('receivedItems', receivedItemsGrid, true);
+        });
+
+        // ===== REFRESH ITEMS WHEN PAGE BECOMES VISIBLE =====
+        // Updates the display when user navigates back to the page
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                const lostItemsGrid = document.getElementById('lostItemsGrid');
+                const receivedItemsGrid = document.getElementById('receivedItemsGrid');
+                displayItems('lostItems', lostItemsGrid, false);
+                displayItems('receivedItems', receivedItemsGrid, true);
+            }
+        });
+    </script>
+</body>
+</html>
